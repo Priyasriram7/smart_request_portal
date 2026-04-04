@@ -1,11 +1,17 @@
 import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://smart-request-backend.onrender.com/api/',
-});
+const getBaseURL = () => {
+  try {
+    return import.meta.env.VITE_API_URL || 'http://localhost:5000/api/';
+  } catch (e) {
+    return 'http://localhost:5000/api/';
+  }
+};
 
-console.log('API Base URL:', api.defaults.baseURL);
+const api = axios.create({
+  baseURL: getBaseURL(),
+});
 
 // Request interceptor to add the auth token header to requests
 api.interceptors.request.use(
