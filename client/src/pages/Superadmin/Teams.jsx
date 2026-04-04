@@ -17,7 +17,7 @@ const Teams = () => {
   const fetchTeams = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/teams');
+      const res = await api.get('teams');
       setTeams(res.data);
     } catch (err) {
       console.error(err);
@@ -28,7 +28,7 @@ const Teams = () => {
 
   const fetchStaff = async () => {
     try {
-      const res = await api.get('/users?role=staff');
+      const res = await api.get('users?role=staff');
       setStaffList(res.data);
     } catch (err) {
       console.error(err);

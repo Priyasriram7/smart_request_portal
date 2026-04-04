@@ -14,7 +14,7 @@ const NewRequest = () => {
   useEffect(() => {
     const fetchCategoryInfo = async () => {
       try {
-        const res = await api.get('/student/categories');
+        const res = await api.get('student/categories');
         const cat = res.data.find(c => c._id === categoryId);
         setCategory(cat);
       } catch (err) {

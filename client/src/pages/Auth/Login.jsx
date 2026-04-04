@@ -21,7 +21,7 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await api.post('/auth/login', { identifier, password });
+      const res = await api.post('auth/login', { identifier, password });
       const { token, ...user } = res.data;
       
       if (isSuperadminPath && user.role !== 'superadmin') {

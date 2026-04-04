@@ -32,10 +32,10 @@ const Users = () => {
     try {
       const qs = roleFilter ? `?role=${roleFilter}` : '';
       const [usersRes, staffRes, deptRes, teamsRes] = await Promise.all([
-        api.get(`/users${qs}`),
-        api.get('/users?role=staff'),
-        api.get('/academic-departments'),
-        api.get('/teams')
+        api.get(`users${qs}`),
+        api.get('users?role=staff'),
+        api.get('academic-departments'),
+        api.get('teams')
       ]);
       setUsers(usersRes.data);
       setStaffList(staffRes.data);
@@ -73,17 +73,17 @@ const Users = () => {
         payload.designations = newDesignations;
       }
 
-      const res = await api.post('/users', payload);
+      const res = await api.post('users', payload);
       const createdUserId = res.data._id;
 
       // Follow up requests
       if (newRole === 'student' && newMentor) {
-        await api.put(`/users/${createdUserId}/mentor`, { mentorId: newMentor });
+        await api.put(`users/${createdUserId}/mentor`, { mentorId: newMentor });
       }
 
       if (newRole === 'staff' && selectedTeams.length > 0) {
         for (const teamId of selectedTeams) {
-           await api.post(`/teams/${teamId}/members`, { userId: createdUserId });
+           await api.post(`teams/${teamId}/members`, { userId: createdUserId });
         }
       }
 
@@ -130,7 +130,7 @@ const Users = () => {
     e.preventDefault();
     if (!selectedMentorModal) return alert('Please select a mentor');
     try {
-      await api.put(`/users/${selectedStudent._id}/mentor`, { mentorId: selectedMentorModal });
+      await api.put(`users/${selectedStudent._id}/mentor`, { mentorId: selectedMentorModal });
       setIsModalOpen(false);
       fetchData(); 
     } catch (error) {

@@ -2,7 +2,7 @@ import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ||'http://localhost:5000/api', // Adjust if backend runs on a different port or in production
+  baseURL: (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '') + '/',
 });
 
 // Request interceptor to add the auth token header to requests

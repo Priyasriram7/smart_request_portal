@@ -17,7 +17,7 @@ const AcademicDepartments = () => {
   const fetchDepartments = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/academic-departments');
+      const res = await api.get('academic-departments');
       setDepartments(res.data);
     } catch (err) {
       console.error(err);
@@ -29,7 +29,7 @@ const AcademicDepartments = () => {
   const fetchHods = async () => {
     try {
       // Fetch only staff, and typically frontend filters by designation or we just show all staff
-      const res = await api.get('/users?role=staff');
+      const res = await api.get('users?role=staff');
       // Filter for those with designation 'hod' in the array
       setHodList(res.data.filter(u => u.designations && u.designations.includes('hod')));
     } catch (err) {

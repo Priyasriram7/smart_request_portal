@@ -28,9 +28,9 @@ const Categories = () => {
     setLoading(true);
     try {
       const [catRes, deptRes, staffRes] = await Promise.all([
-        api.get('/categories'),
-        api.get('/teams'),
-        api.get('/users?role=staff')
+        api.get('categories'),
+        api.get('teams'),
+        api.get('users?role=staff')
       ]);
       setCategories(catRes.data);
       setTeams(deptRes.data);

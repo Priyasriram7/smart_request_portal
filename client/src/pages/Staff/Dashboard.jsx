@@ -34,7 +34,7 @@ const StaffDashboard = () => {
 
   useEffect(() => {
     fetchRequests('staff');
-    api.get('/staff/requests/summary').then(res => {
+    api.get('staff/requests/summary').then(res => {
       setSummary(res.data);
     }).catch(err => console.error(err));
   }, [fetchRequests]);

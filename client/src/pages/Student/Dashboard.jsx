@@ -28,7 +28,7 @@ const StudentDashboard = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await api.get('/student/categories');
+        const res = await api.get('student/categories');
         setCategories(res.data);
       } catch (err) {
         console.error(err);
