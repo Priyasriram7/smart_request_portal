@@ -1,0 +1,12 @@
+node_modules
+.env
+*.log
+.DS_Store
+.vscode
+.idea
+tmp/
+seed_error.txt
+seed_output.log
+test_level.js
+tmp_check.js
+# migrate_db.js  # Keep migrations in repo!
