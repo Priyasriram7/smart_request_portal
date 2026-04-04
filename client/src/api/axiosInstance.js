@@ -5,6 +5,8 @@ const api = axios.create({
   baseURL: (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '') + '/',
 });
 
+console.log('API Base URL:', api.defaults.baseURL);
+
 // Request interceptor to add the auth token header to requests
 api.interceptors.request.use(
   (config) => {

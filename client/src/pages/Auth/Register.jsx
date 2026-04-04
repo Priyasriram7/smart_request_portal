@@ -19,7 +19,7 @@ const Register = () => {
     setError('');
 
     try {
-      const res = await api.post('/auth/register', { name, email, password });
+      const res = await api.post('auth/register', { name, email, password });
       const { token, ...user } = res.data;
       
       setCredentials(user, token);
