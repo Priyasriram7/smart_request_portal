@@ -2,11 +2,13 @@ import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
 const getBaseURL = () => {
-  try {
-    return import.meta.env.VITE_API_URL || 'http://localhost:5000/api/';
-  } catch (e) {
-    return 'http://localhost:5000/api/';
+  let url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/';
+  
+  // Self-healing: Ensure it ends with /api/
+  if (!url.endsWith('/api/')) {
+    url = url.replace(/\/$/, '') + '/api/';
   }
+  return url;
 };
 
 const api = axios.create({
