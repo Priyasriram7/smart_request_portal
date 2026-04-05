@@ -8,12 +8,14 @@ export default defineConfig({
   base: '/',
   build: {
     // Increase the chunk size limit to hide warnings for large libraries
-    chunkSizeWarningLimit: 1000, 
+    chunkSizeWarningLimit: 1000,
     // Improve chunking for large libraries like recharts/lucide
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom', 'recharts', 'lucide-react', 'axios', 'zustand'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
         },
       },
     },
